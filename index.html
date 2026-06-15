@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
+<script>document.documentElement.classList.remove('no-js');</script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="google-site-verification" content="_giff-Z99PPqWG6jwAdF71aa-b0ksn58nrspqtu5eDM" />
@@ -20,6 +21,7 @@
 <nav>
   <div class="wrap nav-inner">
     <a href="index.html" class="nav-name">Srikar Vardhan</a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
     <div class="nav-links">
       <a href="index.html" class="current">Home</a>
       <a href="projects.html">Projects</a>
@@ -54,37 +56,13 @@
            onerror="this.outerHTML='&lt;div class=\'portrait-fallback\'&gt;SV&lt;/div&gt;'" />
     </div>
 
-    <div class="facts">
-      <div class="fact"><b>6</b> peer-reviewed papers</div>
-      <div class="fact">Published at <b>AACL</b> &amp; <b>COLING</b> 2025</div>
-      <div class="fact"><b>90+</b> GitHub stars across projects</div>
-      <div class="fact">B.Tech CSE, <b>NIT Silchar</b> (2026)</div>
-    </div>
+    <div class="facts" data-render="facts"><div class="fact reveal"><b class="count" data-to="6">0</b><span class="count-suffix"></span> peer-reviewed papers</div><div class="fact reveal">Published at <b>AACL</b> &amp; <b>COLING</b> 2025</div><div class="fact reveal"><b class="count" data-to="90" data-live="stars">0</b><span class="count-suffix">+</span> GitHub stars across projects</div><div class="fact reveal">B.Tech CSE, <b>NIT Silchar</b> (2026)</div><!--/r--></div>
   </section>
 
-  <!-- FEATURED WORK -->
+  <!-- FEATURED WORK (rendered from data.js) -->
   <section class="reveal">
     <div class="sec-title">Featured work</div>
-    <div class="grid cols-3">
-      <a class="card" href="https://apps.microsoft.com/detail/9PNMMDNHJW9J" target="_blank" rel="noopener">
-        <div class="card-top"><h3>MAX</h3><span class="stars">62 ★</span></div>
-        <div class="desc">A pixel-art desktop companion for Windows with 71 features across 8 categories. 150+ downloads on the Microsoft Store. Free, offline, zero data.</div>
-        <div class="tags"><span class="tag">Desktop</span><span class="tag">Windows</span><span class="tag">Game</span></div>
-        <span class="go">Get it on the Microsoft Store →</span>
-      </a>
-      <a class="card" href="https://github.com/M-SRIKAR-VARDHAN/speech-to-speech-with-lipsync" target="_blank" rel="noopener">
-        <div class="card-top"><h3>Speech to Speech</h3><span class="stars">31 ★</span></div>
-        <div class="desc">Translate a video into another language in a cloned voice, with the lips re-synced to match.</div>
-        <div class="tags"><span class="tag">Voice AI</span><span class="tag">RVC</span><span class="tag">Wav2Lip</span></div>
-        <span class="go">View on GitHub →</span>
-      </a>
-      <a class="card" href="research.html">
-        <div class="card-top"><h3>CircuitTier</h3><span class="stars">paper</span></div>
-        <div class="desc">First-author research: compress an LLM 3.84x while keeping about 99% of its task accuracy.</div>
-        <div class="tags"><span class="tag">LLM</span><span class="tag">Quantization</span><span class="tag">Interpretability</span></div>
-        <span class="go">Read the research →</span>
-      </a>
-    </div>
+    <div class="grid cols-3" data-render="featured"><a class="card reveal" href="https://apps.microsoft.com/detail/9PNMMDNHJW9J" target="_blank" rel="noopener"><div class="card-top"><h3>MAX</h3><span class="stars" data-star-repo="MAX-Desktop-Companion">64 ★</span></div><div class="desc">A pixel-art desktop companion for Windows with 71 features across 8 categories. 150+ downloads on the Microsoft Store. Free, offline, zero data.</div><div class="tags"><span class="tag">Desktop</span><span class="tag">Windows</span><span class="tag">Game</span></div><span class="go">Get it on the Microsoft Store →</span></a><a class="card reveal" href="https://github.com/M-SRIKAR-VARDHAN/speech-to-speech-with-lipsync" target="_blank" rel="noopener"><div class="card-top"><h3>Speech to Speech</h3><span class="stars" data-star-repo="speech-to-speech-with-lipsync">31 ★</span></div><div class="desc">Translate a video into another language in a cloned voice, with the lips re-synced to match.</div><div class="tags"><span class="tag">Voice AI</span><span class="tag">RVC</span><span class="tag">Wav2Lip</span><span class="tag">Python</span></div><span class="go">View on GitHub →</span></a><a class="card reveal" href="research.html"><div class="card-top"><h3>CircuitTier</h3><span class="stars">research</span></div><div class="desc">First-author research: compress an LLM 3.84x while keeping about 99% of its task accuracy.</div><div class="tags"><span class="tag">LLM</span><span class="tag">Quantization</span><span class="tag">Interpretability</span></div><span class="go">Read the research →</span></a><!--/r--></div>
     <div class="btns" style="margin-top:22px">
       <a class="btn" href="projects.html">See all projects</a>
     </div>
@@ -139,7 +117,8 @@
   ]
 }
 </script>
-<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
-<script src="script.js"></script>
+<script src="data.js"></script>
+<script src="render.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
+<script>document.documentElement.classList.remove('no-js');</script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Work with me — Mangadoddi Srikar Vardhan</title>
@@ -16,6 +17,7 @@
 <nav>
   <div class="wrap nav-inner">
     <a href="index.html" class="nav-name">Srikar Vardhan</a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
     <div class="nav-links">
       <a href="index.html">Home</a>
       <a href="projects.html">Projects</a>
@@ -33,7 +35,7 @@
     <p>I take on select freelance and contract projects. Each thing below is something I have already built and put in front of real users, so you are not paying me to learn on your time.</p>
   </div>
 
-  <section>
+  <section class="reveal">
     <div class="grid cols-2">
 
       <div class="svc">
@@ -75,7 +77,7 @@
     </div>
   </section>
 
-  <section>
+  <section class="reveal">
     <div class="sec-title">Availability</div>
     <div class="grid cols-2">
       <div class="svc">
@@ -95,7 +97,7 @@
     </div>
   </section>
 
-  <section>
+  <section class="reveal">
     <div class="contact">
       <h2>How it works</h2>
       <p class="muted">Email me a short description of what you need and your rough timeline. I reply with whether it is a fit, an approach, and pricing. I work hourly or by project, and I am based in India and comfortable with remote, global teams.</p>
@@ -124,7 +126,8 @@
   </div>
 </footer>
 
-<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
-<script src="script.js"></script>
+<script src="data.js"></script>
+<script src="render.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
+<script>document.documentElement.classList.remove('no-js');</script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>About — Mangadoddi Srikar Vardhan</title>
@@ -16,6 +17,7 @@
 <nav>
   <div class="wrap nav-inner">
     <a href="index.html" class="nav-name">Srikar Vardhan</a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
     <div class="nav-links">
       <a href="index.html">Home</a>
       <a href="projects.html">Projects</a>
@@ -33,7 +35,7 @@
     <p>AI/ML Research Engineer at Petavue. I care about two things: understanding how models work on the inside, and turning that understanding into software people can actually use.</p>
   </div>
 
-  <section>
+  <section class="reveal">
     <div style="max-width:64ch">
       <p>I am a machine learning engineer and researcher based in Chennai. I finished my B.Tech in Computer Science at NIT Silchar in 2026, and over my degree I published six peer-reviewed papers, two of them as first author, on LLM interpretability, model compression, and AI-generated text detection.</p>
       <p>My research side leans toward interpretability and efficiency: figuring out which parts of a model matter and using that to compress it without losing accuracy. My builder side is broader. I have shipped a desktop companion to the Microsoft Store, a speech-to-speech pipeline with voice cloning and lip-sync, RAG assistants, an agentic tool for spreadsheets, and a Transformer translation model written from scratch.</p>
@@ -41,7 +43,7 @@
     </div>
   </section>
 
-  <section>
+  <section class="reveal">
     <div class="sec-title">Experience</div>
     <div class="tl">
       <div class="when">Dec 2025 — Present</div>
@@ -52,7 +54,7 @@
     </div>
   </section>
 
-  <section>
+  <section class="reveal">
     <div class="sec-title">Education</div>
     <div class="tl">
       <div class="when">2022 — 2026</div>
@@ -63,7 +65,7 @@
     </div>
   </section>
 
-  <section>
+  <section class="reveal">
     <div class="sec-title">Skills</div>
     <div class="skills">
       <div>
@@ -104,7 +106,7 @@
     </div>
   </section>
 
-  <section>
+  <section class="reveal">
     <div class="contact">
       <h2>Get in touch</h2>
       <p class="muted">Open to ML engineering roles, research collaborations, and freelance builds. The fastest way to reach me is email, and I usually reply within 24 hours. For freelance work I am reachable on weekday mornings and evenings, and most of the day on weekends and holidays (IST).</p>
@@ -133,7 +135,8 @@
   </div>
 </footer>
 
-<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
-<script src="script.js"></script>
+<script src="data.js"></script>
+<script src="render.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

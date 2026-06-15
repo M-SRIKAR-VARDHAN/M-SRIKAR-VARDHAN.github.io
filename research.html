@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
+<script>document.documentElement.classList.remove('no-js');</script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Research — Mangadoddi Srikar Vardhan</title>
@@ -16,6 +17,7 @@
 <nav>
   <div class="wrap nav-inner">
     <a href="index.html" class="nav-name">Srikar Vardhan</a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
     <div class="nav-links">
       <a href="index.html">Home</a>
       <a href="projects.html">Projects</a>
@@ -33,97 +35,21 @@
     <p>Six papers across LLM interpretability, model compression, and AI-generated text detection, with two as first author. Each entry links to the paper or code.</p>
   </div>
 
+  <!-- Publications render from data.js -->
   <section>
     <div class="sec-title">First author</div>
-
-    <div class="pub">
-      <div class="pub-year">2026</div>
-      <div class="pub-body">
-        <span class="pub-flag">First author</span>
-        <h3>CircuitTier: Multi-Signal Interpretability for Efficient Model Compression</h3>
-        <div class="authors"><b>M. Srikar Vardhan</b>, et al.</div>
-        <div class="venue review">ACL Rolling Review 2026 · meta-review recommendation: Findings · committing to the IJCNLP-AACL cycle</div>
-        <p class="summary">A task-aware way to quantize large language models. Instead of compressing every component equally, CircuitTier fuses six interpretability signals to set per-component bit-widths, protecting the parts that matter for the task. On Gemma-2-2B for SQL generation it keeps about 99% of task accuracy at 3.84x compression, and the result holds across architectures, with 3.84x at 97.6% retention on Llama-3-8B.</p>
-        <div class="pub-links btns">
-          <a class="btn sm" href="https://github.com/M-SRIKAR-VARDHAN/circuit-tier-anon" target="_blank" rel="noopener">Code</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub">
-      <div class="pub-year">2026</div>
-      <div class="pub-body">
-        <span class="pub-flag">First author</span>
-        <h3>Disentangling Direction and Magnitude in Transformer Representations</h3>
-        <div class="authors"><b>M. Srikar Vardhan</b>, L. S. Teja</div>
-        <div class="venue">arXiv preprint, 2026 · A double dissociation through L2-matched perturbation analysis</div>
-        <p class="summary">An interpretability study that separates the direction and the magnitude of Transformer representations. Using L2-matched perturbations, it demonstrates a double dissociation between the two, clarifying which part actually carries task information inside the model.</p>
-        <div class="pub-links btns">
-          <a class="btn sm" href="https://arxiv.org/abs/2602.11169" target="_blank" rel="noopener">arXiv</a>
-        </div>
-      </div>
-    </div>
+    <div data-render="pubs:first"><div class="pub reveal"><div class="pub-year">2026</div><div class="pub-body"><span class="pub-flag">First author</span><h3>CircuitTier: Multi-Signal Interpretability for Efficient Model Compression</h3><div class="authors"><b>M. Srikar Vardhan</b>, et al.</div><div class="venue review">ACL Rolling Review 2026 · meta-review recommendation: Findings · committing to the IJCNLP-AACL cycle</div><p class="summary">A task-aware way to quantize large language models. Instead of compressing every component equally, CircuitTier fuses six interpretability signals to set per-component bit-widths, protecting the parts that matter for the task. On Gemma-2-2B for SQL generation it keeps about 99% of task accuracy at 3.84x compression, and the result holds across architectures, with 3.84x at 97.6% retention on Llama-3-8B.</p><div class="pub-links btns"><a class="btn sm" href="https://github.com/M-SRIKAR-VARDHAN/circuit-tier-anon" target="_blank" rel="noopener">Code</a></div></div></div><div class="pub reveal"><div class="pub-year">2026</div><div class="pub-body"><span class="pub-flag">First author</span><h3>Disentangling Direction and Magnitude in Transformer Representations</h3><div class="authors"><b>M. Srikar Vardhan</b>, L. S. Teja</div><div class="venue">arXiv preprint, 2026 · A double dissociation through L2-matched perturbation analysis</div><p class="summary">An interpretability study that separates the direction and the magnitude of Transformer representations. Using L2-matched perturbations, it demonstrates a double dissociation between the two, clarifying which part actually carries task information inside the model.</p><div class="pub-links btns"><a class="btn sm" href="https://arxiv.org/abs/2602.11169" target="_blank" rel="noopener">arXiv</a></div></div></div><!--/r--></div>
   </section>
 
   <section>
     <div class="sec-title">Co-author</div>
-
-    <div class="pub">
-      <div class="pub-year">2025</div>
-      <div class="pub-body">
-        <span class="pub-flag">Co-author</span>
-        <h3>Fine-Grained Detection of AI-Generated Text Using Sentence-Level Segmentation</h3>
-        <div class="authors">L. D. M. S. S. Teja, A. Yadagiri, P. Pakray, C. Chunka, <b>M. S. Vardhan</b></div>
-        <div class="venue">Findings of IJCNLP-AACL 2025</div>
-        <p class="summary">Detecting AI-generated text at the sentence level rather than labeling a whole document, which allows much more precise attribution of which parts of a text were machine-written.</p>
-        <div class="pub-links btns">
-          <a class="btn sm" href="https://aclanthology.org/2025.findings-ijcnlp.48/" target="_blank" rel="noopener">ACL Anthology</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub">
-      <div class="pub-year">2025</div>
-      <div class="pub-body">
-        <span class="pub-flag">Co-author</span>
-        <h3>CNLP-NITS-PP at GenAI Detection Task 1: AI-Generated Text Using Transformer-Based Approaches</h3>
-        <div class="authors">A. Yadagiri, S. T. Lekkala, <b>M. S. Vardhan</b>, P. Pakray, R. M. Krishna</div>
-        <div class="venue">1st Workshop on GenAI Content Detection (GenAIDetect), COLING 2025</div>
-        <p class="summary">A transformer-based system for the shared task on detecting machine-generated text.</p>
-        <div class="pub-links btns">
-          <a class="btn sm" href="https://aclanthology.org/people/mangadoddi-srikar-vardhan/unverified/" target="_blank" rel="noopener">ACL Anthology</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub">
-      <div class="pub-year">2025</div>
-      <div class="pub-body">
-        <span class="pub-flag">Co-author</span>
-        <h3>nits_teja_srikar at GenAI Detection Task 2: Distinguishing Human and AI-Generated Essays</h3>
-        <div class="authors">S. T. Lekkala, A. Yadagiri, <b>M. S. Vardhan</b>, P. Pakray</div>
-        <div class="venue">1st Workshop on GenAI Content Detection (GenAIDetect), COLING 2025</div>
-        <p class="summary">Machine learning and transformer models to tell human-written essays apart from AI-generated ones.</p>
-        <div class="pub-links btns">
-          <a class="btn sm" href="https://aclanthology.org/2025.genaidetect-1.30/" target="_blank" rel="noopener">ACL Anthology</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub">
-      <div class="pub-year">2025</div>
-      <div class="pub-body">
-        <span class="pub-flag">Co-author</span>
-        <h3>CNLP-NITS-PP at GenAI Detection Task 3: Cross-Domain Machine-Generated Text Detection Using DistilBERT</h3>
-        <div class="authors">S. T. Lekkala, A. Yadagiri, <b>M. S. Vardhan</b>, P. Pakray</div>
-        <div class="venue">1st Workshop on GenAI Content Detection (GenAIDetect), COLING 2025</div>
-        <p class="summary">A DistilBERT-based approach for detecting machine-generated text that generalizes across domains.</p>
-        <div class="pub-links btns">
-          <a class="btn sm" href="https://aclanthology.org/2025.genaidetect-1.38/" target="_blank" rel="noopener">ACL Anthology</a>
-        </div>
-      </div>
-    </div>
+    <div data-render="pubs:co"><div class="pub reveal"><div class="pub-year">2025</div><div class="pub-body"><span class="pub-flag">Co-author</span><h3>Fine-Grained Detection of AI-Generated Text Using Sentence-Level Segmentation</h3><div class="authors">L. D. M. S. S. Teja, A. Yadagiri, P. Pakray, C. Chunka, <b>M. S. Vardhan</b></div><div class="venue">Findings of IJCNLP-AACL 2025</div><p class="summary">Detecting AI-generated text at the sentence level rather than labeling a whole document, which allows much more precise attribution of which parts of a text were machine-written.</p><div class="pub-links btns"><a class="btn sm" href="https://aclanthology.org/2025.findings-ijcnlp.48/" target="_blank" rel="noopener">ACL Anthology</a></div></div></div><div class="pub reveal"><div class="pub-year">2025</div><div class="pub-body"><span class="pub-flag">Co-author</span><h3>CNLP-NITS-PP at GenAI Detection Task 1: AI-Generated Text Using Transformer-Based Approaches</h3><div class="authors">A. Yadagiri, S. T. Lekkala, <b>M. S. Vardhan</b>, P. Pakray, R. M. Krishna</div><div class="venue">1st Workshop on GenAI Content Detection (GenAIDetect), COLING 2025</div><p class="summary">A transformer-based system for the shared task on detecting machine-generated text.</p><div class="pub-links btns"><a class="btn sm" href="https://aclanthology.org/people/mangadoddi-srikar-vardhan/unverified/" target="_blank" rel="noopener">ACL Anthology</a></div></div></div><div class="pub reveal"><div class="pub-year">2025</div><div class="pub-body"><span class="pub-flag">Co-author</span><h3>nits_teja_srikar at GenAI Detection Task 2: Distinguishing Human and AI-Generated Essays</h3><div class="authors">S. T. Lekkala, A. Yadagiri, <b>M. S. Vardhan</b>, P. Pakray</div><div class="venue">1st Workshop on GenAI Content Detection (GenAIDetect), COLING 2025</div><p class="summary">Machine learning and transformer models to tell human-written essays apart from AI-generated ones.</p><div class="pub-links btns"><a class="btn sm" href="https://aclanthology.org/2025.genaidetect-1.30/" target="_blank" rel="noopener">ACL Anthology</a></div></div></div><div class="pub reveal"><div class="pub-year">2025</div><div class="pub-body"><span class="pub-flag">Co-author</span><h3>CNLP-NITS-PP at GenAI Detection Task 3: Cross-Domain Machine-Generated Text Detection Using DistilBERT</h3><div class="authors">S. T. Lekkala, A. Yadagiri, <b>M. S. Vardhan</b>, P. Pakray</div><div class="venue">1st Workshop on GenAI Content Detection (GenAIDetect), COLING 2025</div><p class="summary">A DistilBERT-based approach for detecting machine-generated text that generalizes across domains.</p><div class="pub-links btns"><a class="btn sm" href="https://aclanthology.org/2025.genaidetect-1.38/" target="_blank" rel="noopener">ACL Anthology</a></div></div></div><!--/r--></div>
   </section>
+
+  <noscript>
+    <p class="muted">Enable JavaScript to see the full publication list, or view it on
+      <a href="https://scholar.google.com/citations?user=3X9GIJ8AAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>.</p>
+  </noscript>
 
   <div class="btns" style="margin-top:34px">
     <a class="btn solid" href="https://scholar.google.com/citations?user=3X9GIJ8AAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>
@@ -146,7 +72,8 @@
   </div>
 </footer>
 
-<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
-<script src="script.js"></script>
+<script src="data.js"></script>
+<script src="render.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

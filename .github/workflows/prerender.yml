@@ -1,0 +1,41 @@
+name: Prerender static HTML
+
+# Runs only when the data or renderer changes. The job commits the
+# regenerated *.html files, and since those paths are NOT in the trigger
+# list below, that commit does not re-trigger this workflow (no loop).
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - "data.js"
+      - "render.js"
+      - "build.js"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  prerender:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Build static HTML from data.js
+        run: node build.js
+
+      - name: Commit regenerated HTML
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if [ -n "$(git status --porcelain '*.html')" ]; then
+            git add '*.html'
+            git commit -m "Prerender static HTML from data.js [skip ci]"
+            git push
+          else
+            echo "No HTML changes to commit."
+          fi
