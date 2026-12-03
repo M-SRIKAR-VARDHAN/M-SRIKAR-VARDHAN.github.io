@@ -49,7 +49,8 @@
 
   function pubEntry(pub) {
     var links = (pub.links || []).map(function (l) {
-      return '<a class="btn sm" href="' + esc(l.href) + '" target="_blank" rel="noopener">' + esc(l.label) + "</a>";
+      return '<a class="btn sm" href="' + esc(l.href) + '"' +
+        (isExternal(l.href) ? ' target="_blank" rel="noopener"' : "") + ">" + esc(l.label) + "</a>";
     }).join("");
     return '<div class="pub reveal">' +
       '<div class="pub-year">' + esc(pub.year) + "</div>" +

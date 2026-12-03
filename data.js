@@ -11,7 +11,7 @@ window.SITE = {
   // overwritten with the real total star count from the GitHub API.
   facts: [
     { count: 6, suffix: "", label: "peer-reviewed papers" },
-    { html: "Published at <b>AACL</b> &amp; <b>COLING</b> 2025" },
+    { html: "Published at <b>AACL-IJCNLP</b> &amp; <b>COLING</b>" },
     { count: 90, suffix: "+", label: "GitHub stars across projects", live: "stars" },
     { html: "B.Tech CSE, <b>NIT Silchar</b> (2026)" }
   ],
@@ -70,7 +70,7 @@ window.SITE = {
       title: "CircuitTier", repo: "circuit-tier-anon", starsLabel: "research",
       href: "research.html", // featured card on home points to the research page
       desc: "Interpretability-guided mixed-precision quantization. Decides per-component bit-widths from six interpretability signals. About 99% task accuracy at 3.84x compression on Gemma-2-2B.",
-      shortDesc: "First-author research: compress an LLM 3.84x while keeping about 99% of its task accuracy.",
+      shortDesc: "First-author paper in Findings of AACL-IJCNLP 2026: compress an LLM 3.84x while keeping about 99% of its task accuracy.",
       tags: ["LLM", "Quantization", "Interpretability"],
       cta: "Code & paper →", ctaShort: "Read the research →"
     },
@@ -99,10 +99,12 @@ window.SITE = {
       group: "first", year: "2026", flag: "First author",
       title: "CircuitTier: Multi-Signal Interpretability for Efficient Model Compression",
       authorsHtml: "<b>M. Srikar Vardhan</b>, et al.",
-      venue: "ACL Rolling Review 2026 · meta-review recommendation: Findings · committing to the IJCNLP-AACL cycle",
-      venueReview: true,
+      venue: "Findings of AACL-IJCNLP 2026 · presented in Hengqin, China",
       summary: "A task-aware way to quantize large language models. Instead of compressing every component equally, CircuitTier fuses six interpretability signals to set per-component bit-widths, protecting the parts that matter for the task. On Gemma-2-2B for SQL generation it keeps about 99% of task accuracy at 3.84x compression, and the result holds across architectures, with 3.84x at 97.6% retention on Llama-3-8B.",
-      links: [{ label: "Code", href: "https://github.com/M-SRIKAR-VARDHAN/circuit-tier-anon" }]
+      links: [
+        { label: "Code", href: "https://github.com/M-SRIKAR-VARDHAN/circuit-tier-anon" },
+        { label: "Conference photos", href: "index.html#hengqin" }
+      ]
     },
     {
       group: "first", year: "2026", flag: "First author",

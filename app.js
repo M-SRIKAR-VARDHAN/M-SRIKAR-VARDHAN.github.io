@@ -130,6 +130,32 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
   }
 
+  /* ---------- conference photos: one GSAP moment ----------
+     Each frame opens from a clipped inset while the photo settles
+     from a slight zoom. Photos are fully visible by default, so if
+     GSAP fails to load or motion is reduced, nothing is hidden. */
+  function setupConfMotion() {
+    var g = window.gsap, ST = window.ScrollTrigger;
+    var figs = document.querySelectorAll(".conf-fig");
+    if (!g || !ST || !figs.length) return;
+    g.registerPlugin(ST);
+    var mm = g.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", function () {
+      figs.forEach(function (fig, i) {
+        var frame = fig.querySelector(".conf-frame");
+        var img = fig.querySelector("img");
+        var cap = fig.querySelector("figcaption");
+        var tl = g.timeline({
+          scrollTrigger: { trigger: fig, start: "top 88%", once: true },
+          delay: (window.innerWidth > 760 ? i : 0) * 0.12
+        });
+        tl.from(frame, { clipPath: "inset(14% 10% 14% 10% round 4px)", duration: 1.1, ease: "expo.out" })
+          .from(img, { scale: 1.14, duration: 1.4, ease: "expo.out" }, 0)
+          .from(cap, { autoAlpha: 0, y: 8, duration: 0.6, ease: "power2.out" }, 0.35);
+      });
+    });
+  }
+
   /* ---------- boot ---------- */
   function boot() {
     var y = document.getElementById("y");
@@ -140,6 +166,7 @@
     setupReveal();
     setupCounters();
     loadGitHub();
+    setupConfMotion();
   }
 
   if (document.readyState === "loading") {

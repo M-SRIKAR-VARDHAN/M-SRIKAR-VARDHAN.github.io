@@ -34,6 +34,11 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .accent { color: var(--accent); }
 .muted { color: var(--ink-soft); }
 img { max-width: 100%; display: block; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+::selection { background: rgba(140,47,57,.16); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.btn:focus-visible, a.card:focus-visible { outline-offset: 2px; }
 
 /* ---------- nav ---------- */
 nav {
@@ -82,7 +87,7 @@ nav {
 }
 
 /* ---------- generic page ---------- */
-.page { padding: 56px 0 72px; }
+.page { padding-top: 56px; padding-bottom: 72px; }
 .page-head { margin-bottom: 40px; }
 .kicker { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; font-weight: 500; color: var(--accent); letter-spacing: .12em; text-transform: uppercase; }
 .page-head h1 { font-size: clamp(32px, 5vw, 46px); margin: 10px 0 0; }
@@ -189,6 +194,35 @@ a.card:hover { text-decoration: none; transform: translateY(-3px); box-shadow: v
 .contact { background: var(--bg-2); border: 1px solid var(--line); border-radius: 16px; padding: 44px 36px; }
 .contact h2 { font-size: clamp(26px, 4vw, 36px); margin-bottom: 12px; }
 .contact p { color: var(--ink-soft); font-size: 18px; max-width: 52ch; }
+
+/* ---------- conference (AACL-IJCNLP 2026) ---------- */
+.conf { scroll-margin-top: 84px; }
+.conf-head { max-width: 60ch; margin-bottom: 28px; }
+.conf-head h2 { font-size: clamp(28px, 4.4vw, 40px); letter-spacing: -.015em; }
+.conf-meta { font-size: 13px; color: var(--accent); letter-spacing: .02em; margin: 10px 0 16px; }
+.conf-head p:not(.conf-meta) { color: var(--ink-soft); font-size: 17.5px; }
+.conf-head p b { color: var(--ink); font-weight: 600; }
+.conf-head .btns { margin-top: 20px; }
+.conf-grid {
+  display: grid; gap: 18px;
+  grid-template-columns: 1.6fr 1fr; grid-template-rows: auto auto;
+}
+.conf-fig { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.conf-main { grid-row: 1 / span 2; }
+.conf-frame {
+  position: relative; overflow: hidden; border-radius: 4px; background: var(--bg-2);
+  aspect-ratio: 3 / 2; box-shadow: 0 1px 2px rgba(26,22,19,.05), 0 10px 30px rgba(26,22,19,.08);
+}
+.conf-main .conf-frame { aspect-ratio: auto; flex: 1; min-height: 320px; }
+.conf-frame picture, .conf-frame img { width: 100%; height: 100%; }
+.conf-frame img { object-fit: cover; transform-origin: 50% 40%; }
+.conf-main img { object-position: 36% 40%; }
+.conf-fig figcaption { font-size: 13.5px; color: var(--ink-soft); line-height: 1.45; }
+@media (max-width: 760px){
+  .conf-grid { grid-template-columns: 1fr; }
+  .conf-main { grid-row: auto; }
+  .conf-main .conf-frame { aspect-ratio: 4 / 3; min-height: 0; flex: none; }
+}
 
 /* ---------- footer ---------- */
 footer { border-top: 1px solid var(--line); margin-top: 72px; padding: 34px 0; }
