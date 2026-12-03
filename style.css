@@ -5,6 +5,12 @@
    Palette: cool specimen paper, indigo ink, ultramarine,
    and saffron used only as a highlighter.
    ======================================================= */
+@font-face {
+  font-family: "Anybody";
+  src: url("fonts/anybody-var.woff2") format("woff2");
+  font-weight: 100 900; font-stretch: 50% 150%; font-style: normal;
+  font-display: block; /* self-hosted + preloaded: avoid a wide fallback flashing over the photo */
+}
 @property --wdth { syntax: "<number>"; inherits: true; initial-value: 62; }
 
 :root {
@@ -109,10 +115,12 @@ mark { background: linear-gradient(transparent 52%, var(--saffron-wash) 52%); co
 
 /* ---------- home hero ---------- */
 .hero { padding-top: clamp(28px, 5vw, 56px); padding-bottom: clamp(56px, 8vw, 104px); }
+.hero-left { min-width: 0; container-type: inline-size; }
 .hero-name {
   position: relative; z-index: 2;
-  font-size: clamp(76px, 13.2vw, 180px); font-weight: 800; line-height: .84; letter-spacing: -.02em;
-  white-space: nowrap; color: var(--ink); --wdth: 64; margin-bottom: 30px;
+  /* sized to its own column, so it can never run into the photo */
+  font-size: clamp(56px, 33cqi, 180px); font-weight: 800; line-height: .84; letter-spacing: -.02em;
+  overflow-wrap: anywhere; color: var(--ink); --wdth: 64; margin-bottom: 30px;
 }
 .hero-name span { display: block; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
