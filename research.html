@@ -1,64 +1,67 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="en" class="pre-anim">
 <head>
-<script>document.documentElement.classList.remove('no-js');</script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script>(function(d){if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.remove("pre-anim");}setTimeout(function(){d.classList.remove("pre-anim");},2500);})(document.documentElement);</script>
 <title>Research — Mangadoddi Srikar Vardhan</title>
-<link rel="canonical" href="https://srikarvardhan.me/research.html" />
 <meta name="description" content="Peer-reviewed research by Srikar Vardhan on LLM interpretability, model compression, and AI-generated text detection. Published at AACL-IJCNLP 2026, IJCNLP-AACL 2025 and COLING 2025." />
+<link rel="canonical" href="https://srikarvardhan.me/research.html" />
+<meta name="theme-color" content="#eff1ec" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=3" />
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css?v=4" />
 </head>
 <body>
-
-<nav>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-nav">
   <div class="wrap nav-inner">
-    <a href="index.html" class="nav-name">Srikar Vardhan</a>
-    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
-    <div class="nav-links">
+    <a href="index.html" class="brand">Srikar Vardhan</a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+    <nav class="nav-links" id="nav-links" aria-label="Main">
       <a href="index.html">Home</a>
       <a href="projects.html">Projects</a>
-      <a href="research.html" class="current">Research</a>
+      <a href="research.html" aria-current="page">Research</a>
       <a href="services.html">Work with me</a>
       <a href="about.html">About</a>
-    </div>
+      <a class="nav-cta" href="https://mail.google.com/mail/?view=cm&fs=1&to=srikarvardhan2005@gmail.com" target="_blank" rel="noopener">Email me</a>
+    </nav>
   </div>
-</nav>
+</header>
 
-<main class="wrap page">
+<main id="main" class="wrap page">
   <div class="page-head">
-    <div class="kicker">Research</div>
-    <h1>Peer-reviewed research</h1>
-    <p>Six papers across LLM interpretability, model compression, and AI-generated text detection, with two as first author. Each entry links to the paper or code.</p>
+    <h1 data-compress>Research</h1>
+    <p class="lede">Six peer-reviewed papers on LLM interpretability, model compression, and AI-generated text detection, two as first author. Each entry links to the paper or the code.</p>
   </div>
 
-  <!-- Publications render from data.js -->
-  <section>
-    <div class="sec-title">First author</div>
-    <div data-render="pubs:first"><div class="pub reveal"><div class="pub-year">2026</div><div class="pub-body"><span class="pub-flag">First author</span><h3>CircuitTier: Multi-Signal Interpretability for Efficient Model Compression</h3><div class="authors"><b>M. Srikar Vardhan</b>, et al.</div><div class="venue">Findings of AACL-IJCNLP 2026 · presented in Hengqin, China</div><p class="summary">A task-aware way to quantize large language models. Instead of compressing every component equally, CircuitTier fuses six interpretability signals to set per-component bit-widths, protecting the parts that matter for the task. On Gemma-2-2B for SQL generation it keeps about 99% of task accuracy at 3.84x compression, and the result holds across architectures, with 3.84x at 97.6% retention on Llama-3-8B.</p><div class="pub-links btns"><a class="btn sm" href="https://github.com/M-SRIKAR-VARDHAN/circuit-tier-anon" target="_blank" rel="noopener">Code</a><a class="btn sm" href="index.html#hengqin">Conference photos</a></div></div></div><div class="pub reveal"><div class="pub-year">2026</div><div class="pub-body"><span class="pub-flag">First author</span><h3>Disentangling Direction and Magnitude in Transformer Representations</h3><div class="authors"><b>M. Srikar Vardhan</b>, L. S. Teja</div><div class="venue">arXiv preprint, 2026 · A double dissociation through L2-matched perturbation analysis</div><p class="summary">An interpretability study that separates the direction and the magnitude of Transformer representations. Using L2-matched perturbations, it demonstrates a double dissociation between the two, clarifying which part actually carries task information inside the model.</p><div class="pub-links btns"><a class="btn sm" href="https://arxiv.org/abs/2602.11169" target="_blank" rel="noopener">arXiv</a></div></div></div><!--/r--></div>
+  <section class="group" aria-labelledby="r1">
+    <h2 id="r1">First author</h2>
+    <div class="pubs" data-render="pubs:first"><article class="pub"><div class="pub-year">2026</div><div><p class="pub-flag first"><mark>First author</mark></p><h3>CircuitTier: Multi-Signal Interpretability for Efficient Model Compression</h3><div class="authors"><b>M. Srikar Vardhan</b>, et al.</div><div class="venue">Findings of AACL-IJCNLP 2026 · presented in Hengqin, China</div><p class="summary">A task-aware way to quantize large language models. Instead of compressing every component equally, CircuitTier fuses six interpretability signals to set per-component bit-widths, protecting the parts that matter for the task. On Gemma-2-2B for SQL generation it keeps about 99% of task accuracy at 3.84x compression, and the result holds across architectures, with 3.84x at 97.6% retention on Llama-3-8B.</p><div class="actions"><a class="btn sm" href="https://github.com/M-SRIKAR-VARDHAN/circuit-tier-anon" target="_blank" rel="noopener">Code</a><a class="btn sm" href="index.html#hengqin">Conference photos</a></div></div></article><article class="pub"><div class="pub-year">2026</div><div><p class="pub-flag first"><mark>First author</mark></p><h3>Disentangling Direction and Magnitude in Transformer Representations</h3><div class="authors"><b>M. Srikar Vardhan</b>, L. S. Teja</div><div class="venue">arXiv preprint, 2026 · A double dissociation through L2-matched perturbation analysis</div><p class="summary">An interpretability study that separates the direction and the magnitude of Transformer representations. Using L2-matched perturbations, it demonstrates a double dissociation between the two, clarifying which part actually carries task information inside the model.</p><div class="actions"><a class="btn sm" href="https://arxiv.org/abs/2602.11169" target="_blank" rel="noopener">arXiv</a></div></div></article><!--/r--></div>
+  </section>
+  <section class="group" aria-labelledby="r2">
+    <h2 id="r2">Co-author</h2>
+    <div class="pubs" data-render="pubs:co"><article class="pub"><div class="pub-year">2025</div><div><p class="pub-flag">Co-author</p><h3>Fine-Grained Detection of AI-Generated Text Using Sentence-Level Segmentation</h3><div class="authors">L. D. M. S. S. Teja, A. Yadagiri, P. Pakray, C. Chunka, <b>M. S. Vardhan</b></div><div class="venue">Findings of IJCNLP-AACL 2025</div><p class="summary">Detecting AI-generated text at the sentence level rather than labeling a whole document, which allows much more precise attribution of which parts of a text were machine-written.</p><div class="actions"><a class="btn sm" href="https://aclanthology.org/2025.findings-ijcnlp.48/" target="_blank" rel="noopener">ACL Anthology</a></div></div></article><article class="pub"><div class="pub-year">2025</div><div><p class="pub-flag">Co-author</p><h3>CNLP-NITS-PP at GenAI Detection Task 1: AI-Generated Text Using Transformer-Based Approaches</h3><div class="authors">A. Yadagiri, S. T. Lekkala, <b>M. S. Vardhan</b>, P. Pakray, R. M. Krishna</div><div class="venue">1st Workshop on GenAI Content Detection (GenAIDetect), COLING 2025</div><p class="summary">A transformer-based system for the shared task on detecting machine-generated text.</p><div class="actions"><a class="btn sm" href="https://aclanthology.org/people/mangadoddi-srikar-vardhan/unverified/" target="_blank" rel="noopener">ACL Anthology</a></div></div></article><article class="pub"><div class="pub-year">2025</div><div><p class="pub-flag">Co-author</p><h3>nits_teja_srikar at GenAI Detection Task 2: Distinguishing Human and AI-Generated Essays</h3><div class="authors">S. T. Lekkala, A. Yadagiri, <b>M. S. Vardhan</b>, P. Pakray</div><div class="venue">1st Workshop on GenAI Content Detection (GenAIDetect), COLING 2025</div><p class="summary">Machine learning and transformer models to tell human-written essays apart from AI-generated ones.</p><div class="actions"><a class="btn sm" href="https://aclanthology.org/2025.genaidetect-1.30/" target="_blank" rel="noopener">ACL Anthology</a></div></div></article><article class="pub"><div class="pub-year">2025</div><div><p class="pub-flag">Co-author</p><h3>CNLP-NITS-PP at GenAI Detection Task 3: Cross-Domain Machine-Generated Text Detection Using DistilBERT</h3><div class="authors">S. T. Lekkala, A. Yadagiri, <b>M. S. Vardhan</b>, P. Pakray</div><div class="venue">1st Workshop on GenAI Content Detection (GenAIDetect), COLING 2025</div><p class="summary">A DistilBERT-based approach for detecting machine-generated text that generalizes across domains.</p><div class="actions"><a class="btn sm" href="https://aclanthology.org/2025.genaidetect-1.38/" target="_blank" rel="noopener">ACL Anthology</a></div></div></article><!--/r--></div>
   </section>
 
-  <section>
-    <div class="sec-title">Co-author</div>
-    <div data-render="pubs:co"><div class="pub reveal"><div class="pub-year">2025</div><div class="pub-body"><span class="pub-flag">Co-author</span><h3>Fine-Grained Detection of AI-Generated Text Using Sentence-Level Segmentation</h3><div class="authors">L. D. M. S. S. Teja, A. Yadagiri, P. Pakray, C. Chunka, <b>M. S. Vardhan</b></div><div class="venue">Findings of IJCNLP-AACL 2025</div><p class="summary">Detecting AI-generated text at the sentence level rather than labeling a whole document, which allows much more precise attribution of which parts of a text were machine-written.</p><div class="pub-links btns"><a class="btn sm" href="https://aclanthology.org/2025.findings-ijcnlp.48/" target="_blank" rel="noopener">ACL Anthology</a></div></div></div><div class="pub reveal"><div class="pub-year">2025</div><div class="pub-body"><span class="pub-flag">Co-author</span><h3>CNLP-NITS-PP at GenAI Detection Task 1: AI-Generated Text Using Transformer-Based Approaches</h3><div class="authors">A. Yadagiri, S. T. Lekkala, <b>M. S. Vardhan</b>, P. Pakray, R. M. Krishna</div><div class="venue">1st Workshop on GenAI Content Detection (GenAIDetect), COLING 2025</div><p class="summary">A transformer-based system for the shared task on detecting machine-generated text.</p><div class="pub-links btns"><a class="btn sm" href="https://aclanthology.org/people/mangadoddi-srikar-vardhan/unverified/" target="_blank" rel="noopener">ACL Anthology</a></div></div></div><div class="pub reveal"><div class="pub-year">2025</div><div class="pub-body"><span class="pub-flag">Co-author</span><h3>nits_teja_srikar at GenAI Detection Task 2: Distinguishing Human and AI-Generated Essays</h3><div class="authors">S. T. Lekkala, A. Yadagiri, <b>M. S. Vardhan</b>, P. Pakray</div><div class="venue">1st Workshop on GenAI Content Detection (GenAIDetect), COLING 2025</div><p class="summary">Machine learning and transformer models to tell human-written essays apart from AI-generated ones.</p><div class="pub-links btns"><a class="btn sm" href="https://aclanthology.org/2025.genaidetect-1.30/" target="_blank" rel="noopener">ACL Anthology</a></div></div></div><div class="pub reveal"><div class="pub-year">2025</div><div class="pub-body"><span class="pub-flag">Co-author</span><h3>CNLP-NITS-PP at GenAI Detection Task 3: Cross-Domain Machine-Generated Text Detection Using DistilBERT</h3><div class="authors">S. T. Lekkala, A. Yadagiri, <b>M. S. Vardhan</b>, P. Pakray</div><div class="venue">1st Workshop on GenAI Content Detection (GenAIDetect), COLING 2025</div><p class="summary">A DistilBERT-based approach for detecting machine-generated text that generalizes across domains.</p><div class="pub-links btns"><a class="btn sm" href="https://aclanthology.org/2025.genaidetect-1.38/" target="_blank" rel="noopener">ACL Anthology</a></div></div></div><!--/r--></div>
-  </section>
-
-  <noscript>
-    <p class="muted">Enable JavaScript to see the full publication list, or view it on
-      <a href="https://scholar.google.com/citations?user=3X9GIJ8AAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>.</p>
-  </noscript>
-
-  <div class="btns" style="margin-top:34px">
-    <a class="btn solid" href="https://scholar.google.com/citations?user=3X9GIJ8AAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>
+  <div class="actions">
+    <a class="btn primary" href="https://scholar.google.com/citations?user=3X9GIJ8AAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>
     <a class="btn" href="https://aclanthology.org/people/mangadoddi-srikar-vardhan/unverified/" target="_blank" rel="noopener">ACL Anthology profile</a>
   </div>
-
 </main>
 
-<footer>
+<section class="cta-band" aria-labelledby="cta-title">
+  <div class="wrap">
+    <h2 id="cta-title" class="disp" style="--wdth:78">Working on something in interpretability or compression?</h2>
+    <p>I'm open to research collaborations and to applied work where a model needs to get smaller without getting worse.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://mail.google.com/mail/?view=cm&fs=1&to=srikarvardhan2005@gmail.com" target="_blank" rel="noopener">Email me</a>
+      <a class="btn" href="about.html">About me</a>
+    </div>
+  </div>
+</section>
+<footer class="site-foot">
   <div class="wrap foot-inner">
     <div class="foot-links">
       <a href="https://github.com/M-SRIKAR-VARDHAN" target="_blank" rel="noopener">GitHub</a>
@@ -68,12 +71,12 @@
       <a href="https://medium.com/@srikarvardhan2005" target="_blank" rel="noopener">Medium</a>
       <a href="mailto:srikarvardhan2005@gmail.com">Email</a>
     </div>
-    <div class="foot-copy">© <span id="y"></span> Mangadoddi Srikar Vardhan</div>
+    <div class="foot-copy">&copy; <span id="y">2026</span> Mangadoddi Srikar Vardhan</div>
   </div>
 </footer>
-
-<script src="data.js?v=3"></script>
-<script src="render.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="vendor/gsap.min.js" defer></script>
+<script src="data.js?v=4" defer></script>
+<script src="render.js?v=4" defer></script>
+<script src="app.js?v=4" defer></script>
 </body>
 </html>

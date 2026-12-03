@@ -1,69 +1,70 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="en" class="pre-anim">
 <head>
-<script>document.documentElement.classList.remove('no-js');</script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script>(function(d){if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.remove("pre-anim");}setTimeout(function(){d.classList.remove("pre-anim");},2500);})(document.documentElement);</script>
 <title>Projects — Mangadoddi Srikar Vardhan</title>
-<link rel="canonical" href="https://srikarvardhan.me/projects.html" />
 <meta name="description" content="Projects by Srikar Vardhan: MAX desktop companion, speech-to-speech with lip-sync, Transformer NMT, RAG chatbots, agentic AI, and more." />
+<link rel="canonical" href="https://srikarvardhan.me/projects.html" />
+<meta name="theme-color" content="#eff1ec" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=3" />
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css?v=4" />
 </head>
 <body>
-
-<nav>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-nav">
   <div class="wrap nav-inner">
-    <a href="index.html" class="nav-name">Srikar Vardhan</a>
-    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
-    <div class="nav-links">
+    <a href="index.html" class="brand">Srikar Vardhan</a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+    <nav class="nav-links" id="nav-links" aria-label="Main">
       <a href="index.html">Home</a>
-      <a href="projects.html" class="current">Projects</a>
+      <a href="projects.html" aria-current="page">Projects</a>
       <a href="research.html">Research</a>
       <a href="services.html">Work with me</a>
       <a href="about.html">About</a>
-    </div>
+      <a class="nav-cta" href="https://mail.google.com/mail/?view=cm&fs=1&to=srikarvardhan2005@gmail.com" target="_blank" rel="noopener">Email me</a>
+    </nav>
   </div>
-</nav>
+</header>
 
-<main class="wrap page">
+<main id="main" class="wrap page">
   <div class="page-head">
-    <div class="kicker">Projects</div>
-    <h1>Things I have built and shipped</h1>
-    <p>A mix of research code, AI products, and side projects. Every card links to the live app, the write-up, or the source.</p>
+    <h1 data-compress>Things I've built</h1>
+    <p class="lede">Research code, AI products, and side projects. Every row links to the live app, the write-up, or the source.</p>
   </div>
 
-  <!-- All project cards render from data.js -->
-  <section>
-    <div class="sec-title">Shipped to real users</div>
-    <div class="grid cols-3" data-render="projects:shipped"><a class="card reveal" href="https://apps.microsoft.com/detail/9PNMMDNHJW9J" target="_blank" rel="noopener"><div class="card-top"><h3>MAX Desktop Companion</h3><span class="stars" data-star-repo="MAX-Desktop-Companion">64 ★</span></div><div class="desc">A tiny space guardian that lives on your Windows desktop. 71 features across 8 categories, cheat codes, and pixel art. 150+ downloads on the Microsoft Store. Free, offline, zero data.</div><div class="tags"><span class="tag">Desktop</span><span class="tag">Windows</span><span class="tag">Game</span></div><span class="go">Microsoft Store →</span></a><a class="card reveal" href="https://github.com/M-SRIKAR-VARDHAN/speech-to-speech-with-lipsync" target="_blank" rel="noopener"><div class="card-top"><h3>Speech to Speech + Lip Sync</h3><span class="stars" data-star-repo="speech-to-speech-with-lipsync">31 ★</span></div><div class="desc">End-to-end speech-to-speech translation with voice cloning (RVC) and automatic lip-sync (Wav2Lip). Dub a video into another language in the original voice.</div><div class="tags"><span class="tag">Voice AI</span><span class="tag">RVC</span><span class="tag">Wav2Lip</span><span class="tag">Python</span></div><span class="go">GitHub →</span></a><a class="card reveal" href="https://github.com/M-SRIKAR-VARDHAN/justplay" target="_blank" rel="noopener"><div class="card-top"><h3>justplay</h3><span class="stars" data-star-repo="justplay" hidden></span></div><div class="desc">Seven small browser games. No signup, no install, just open and play. A reminder that I sweat the fun, frictionless front-end too.</div><div class="tags"><span class="tag">Web</span><span class="tag">Games</span><span class="tag">HTML</span></div><span class="go">GitHub →</span></a><!--/r--></div>
+  <section class="group" aria-labelledby="g1">
+    <h2 id="g1">Shipped to real users</h2>
+    <div class="rows" data-render="projects:shipped"><a class="row" href="https://apps.microsoft.com/detail/9PNMMDNHJW9J" target="_blank" rel="noopener"><h3 data-row-title>MAX Desktop Companion</h3><p class="row-desc">A tiny space guardian that lives on your Windows desktop. 71 features across 8 categories, cheat codes, and pixel art. 150+ downloads on the Microsoft Store. Free, offline, zero data.</p><div class="row-meta"><span class="row-stars" data-star-repo="MAX-Desktop-Companion">64 stars</span><span class="row-tags">Desktop, Windows, Game</span><span class="row-go">Microsoft Store</span></div></a><a class="row" href="https://github.com/M-SRIKAR-VARDHAN/speech-to-speech-with-lipsync" target="_blank" rel="noopener"><h3 data-row-title>Speech to Speech + Lip Sync</h3><p class="row-desc">End-to-end speech-to-speech translation with voice cloning (RVC) and automatic lip-sync (Wav2Lip). Dub a video into another language in the original voice.</p><div class="row-meta"><span class="row-stars" data-star-repo="speech-to-speech-with-lipsync">31 stars</span><span class="row-tags">Voice AI, RVC, Wav2Lip, Python</span><span class="row-go">GitHub</span></div></a><a class="row" href="https://github.com/M-SRIKAR-VARDHAN/justplay" target="_blank" rel="noopener"><h3 data-row-title>justplay</h3><p class="row-desc">Seven small browser games. No signup, no install, just open and play. A reminder that I sweat the fun, frictionless front-end too.</p><div class="row-meta"><span class="row-stars" data-star-repo="justplay" hidden></span><span class="row-tags">Web, Games, HTML</span><span class="row-go">GitHub</span></div></a><!--/r--></div>
+  </section>
+  <section class="group" aria-labelledby="g2">
+    <h2 id="g2">Models, NLP and speech</h2>
+    <div class="rows" data-render="projects:models"><a class="row" href="https://github.com/M-SRIKAR-VARDHAN/eng-te-Transformer-NMT" target="_blank" rel="noopener"><h3 data-row-title>English ↔ Telugu NMT</h3><p class="row-desc">A Transformer translation model built from scratch in PyTorch: custom tokenizer, training loop, inference, and evaluation. Aimed at a low-resource language pair.</p><div class="row-meta"><span class="row-stars" data-star-repo="eng-te-Transformer-NMT">3 stars</span><span class="row-tags">NMT, PyTorch, From scratch</span><span class="row-go">GitHub</span></div></a><a class="row" href="https://github.com/M-SRIKAR-VARDHAN/live_translation" target="_blank" rel="noopener"><h3 data-row-title>Live Translation & Captions</h3><p class="row-desc">Real-time captioning and translation that transcribes and translates speech as it is spoken.</p><div class="row-meta"><span class="row-stars" data-star-repo="live_translation" hidden></span><span class="row-tags">Speech, Real-time, Captions</span><span class="row-go">GitHub</span></div></a><a class="row" href="https://github.com/M-SRIKAR-VARDHAN/Neural-network-for-real-time-face-recognition" target="_blank" rel="noopener"><h3 data-row-title>Real-time Face Recognition</h3><p class="row-desc">A deep-learning face-recognition system that identifies people in real time from a neural network trained on a custom dataset.</p><div class="row-meta"><span class="row-stars" data-star-repo="Neural-network-for-real-time-face-recognition" hidden></span><span class="row-tags">Computer Vision, Neural Net</span><span class="row-go">GitHub</span></div></a><!--/r--></div>
+  </section>
+  <section class="group" aria-labelledby="g3">
+    <h2 id="g3">LLMs, RAG and agents</h2>
+    <div class="rows" data-render="projects:llm"><a class="row" href="research.html"><h3 data-row-title>CircuitTier</h3><p class="row-desc">Interpretability-guided mixed-precision quantization. Decides per-component bit-widths from six interpretability signals. About 99% task accuracy at 3.84x compression on Gemma-2-2B.</p><div class="row-meta"><span class="row-stars">research</span><span class="row-tags">LLM, Quantization, Interpretability</span><span class="row-go">Code & paper</span></div></a><a class="row" href="https://github.com/M-SRIKAR-VARDHAN/RAG-Medical-Chatbot" target="_blank" rel="noopener"><h3 data-row-title>RAG Medical Chatbot</h3><p class="row-desc">A retrieval-augmented assistant grounded in a medical knowledge base, so answers stay accurate and citeable instead of made up.</p><div class="row-meta"><span class="row-stars" data-star-repo="RAG-Medical-Chatbot" hidden></span><span class="row-tags">RAG, LLM, Healthcare</span><span class="row-go">GitHub</span></div></a><a class="row" href="https://github.com/M-SRIKAR-VARDHAN/petavue_assesment" target="_blank" rel="noopener"><h3 data-row-title>Agentic AI for Excel</h3><p class="row-desc">An AI agent that understands plain-language instructions and manipulates spreadsheets through Python: reading, transforming, and analyzing Excel data.</p><div class="row-meta"><span class="row-stars" data-star-repo="petavue_assesment" hidden></span><span class="row-tags">Agents, Python, Automation</span><span class="row-go">GitHub</span></div></a><a class="row" href="https://github.com/M-SRIKAR-VARDHAN/emotion_rag_app" target="_blank" rel="noopener"><h3 data-row-title>Emotion-aware RAG</h3><p class="row-desc">A retrieval-augmented app that factors emotional context into its responses for more human, situationally-aware replies.</p><div class="row-meta"><span class="row-stars" data-star-repo="emotion_rag_app" hidden></span><span class="row-tags">RAG, Affective, LLM</span><span class="row-go">GitHub</span></div></a><!--/r--></div>
   </section>
 
-  <section>
-    <div class="sec-title">Models, NLP &amp; speech</div>
-    <div class="grid cols-3" data-render="projects:models"><a class="card reveal" href="https://github.com/M-SRIKAR-VARDHAN/eng-te-Transformer-NMT" target="_blank" rel="noopener"><div class="card-top"><h3>English ↔ Telugu NMT</h3><span class="stars" data-star-repo="eng-te-Transformer-NMT">3 ★</span></div><div class="desc">A Transformer translation model built from scratch in PyTorch: custom tokenizer, training loop, inference, and evaluation. Aimed at a low-resource language pair.</div><div class="tags"><span class="tag">NMT</span><span class="tag">PyTorch</span><span class="tag">From scratch</span></div><span class="go">GitHub →</span></a><a class="card reveal" href="https://github.com/M-SRIKAR-VARDHAN/live_translation" target="_blank" rel="noopener"><div class="card-top"><h3>Live Translation & Captions</h3><span class="stars" data-star-repo="live_translation" hidden></span></div><div class="desc">Real-time captioning and translation that transcribes and translates speech as it is spoken.</div><div class="tags"><span class="tag">Speech</span><span class="tag">Real-time</span><span class="tag">Captions</span></div><span class="go">GitHub →</span></a><a class="card reveal" href="https://github.com/M-SRIKAR-VARDHAN/Neural-network-for-real-time-face-recognition" target="_blank" rel="noopener"><div class="card-top"><h3>Real-time Face Recognition</h3><span class="stars" data-star-repo="Neural-network-for-real-time-face-recognition" hidden></span></div><div class="desc">A deep-learning face-recognition system that identifies people in real time from a neural network trained on a custom dataset.</div><div class="tags"><span class="tag">Computer Vision</span><span class="tag">Neural Net</span></div><span class="go">GitHub →</span></a><!--/r--></div>
-  </section>
-
-  <section>
-    <div class="sec-title">LLMs, RAG &amp; agents</div>
-    <div class="grid cols-3" data-render="projects:llm"><a class="card reveal" href="research.html"><div class="card-top"><h3>CircuitTier</h3><span class="stars">research</span></div><div class="desc">Interpretability-guided mixed-precision quantization. Decides per-component bit-widths from six interpretability signals. About 99% task accuracy at 3.84x compression on Gemma-2-2B.</div><div class="tags"><span class="tag">LLM</span><span class="tag">Quantization</span><span class="tag">Interpretability</span></div><span class="go">Code & paper →</span></a><a class="card reveal" href="https://github.com/M-SRIKAR-VARDHAN/RAG-Medical-Chatbot" target="_blank" rel="noopener"><div class="card-top"><h3>RAG Medical Chatbot</h3><span class="stars" data-star-repo="RAG-Medical-Chatbot" hidden></span></div><div class="desc">A retrieval-augmented assistant grounded in a medical knowledge base, so answers stay accurate and citeable instead of made up.</div><div class="tags"><span class="tag">RAG</span><span class="tag">LLM</span><span class="tag">Healthcare</span></div><span class="go">GitHub →</span></a><a class="card reveal" href="https://github.com/M-SRIKAR-VARDHAN/petavue_assesment" target="_blank" rel="noopener"><div class="card-top"><h3>Agentic AI for Excel</h3><span class="stars" data-star-repo="petavue_assesment" hidden></span></div><div class="desc">An AI agent that understands plain-language instructions and manipulates spreadsheets through Python: reading, transforming, and analyzing Excel data.</div><div class="tags"><span class="tag">Agents</span><span class="tag">Python</span><span class="tag">Automation</span></div><span class="go">GitHub →</span></a><a class="card reveal" href="https://github.com/M-SRIKAR-VARDHAN/emotion_rag_app" target="_blank" rel="noopener"><div class="card-top"><h3>Emotion-aware RAG</h3><span class="stars" data-star-repo="emotion_rag_app" hidden></span></div><div class="desc">A retrieval-augmented app that factors emotional context into its responses for more human, situationally-aware replies.</div><div class="tags"><span class="tag">RAG</span><span class="tag">Affective</span><span class="tag">LLM</span></div><span class="go">GitHub →</span></a><!--/r--></div>
-  </section>
-
-  <noscript>
-    <p class="muted">Enable JavaScript to see the live project list, or browse them all on
-      <a href="https://github.com/M-SRIKAR-VARDHAN?tab=repositories" target="_blank" rel="noopener">GitHub</a>.</p>
-  </noscript>
-
-  <div class="btns" style="margin-top:34px">
-    <a class="btn solid" href="https://github.com/M-SRIKAR-VARDHAN?tab=repositories" target="_blank" rel="noopener">All repositories on GitHub</a>
-    <a class="btn" href="services.html">Want one of these for your team?</a>
+  <div class="actions">
+    <a class="btn" href="https://github.com/M-SRIKAR-VARDHAN?tab=repositories" target="_blank" rel="noopener">All repositories on GitHub</a>
   </div>
-
 </main>
 
-<footer>
+<section class="cta-band" aria-labelledby="cta-title">
+  <div class="wrap">
+    <h2 id="cta-title" class="disp" style="--wdth:78">Want one of these for your team?</h2>
+    <p>Most of these started as a problem someone had. If you have one, send me a short description and a rough timeline.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://mail.google.com/mail/?view=cm&fs=1&to=srikarvardhan2005@gmail.com&su=Project%20enquiry" target="_blank" rel="noopener">Email me your idea</a>
+      <a class="btn" href="services.html">What I can build</a>
+    </div>
+  </div>
+</section>
+<footer class="site-foot">
   <div class="wrap foot-inner">
     <div class="foot-links">
       <a href="https://github.com/M-SRIKAR-VARDHAN" target="_blank" rel="noopener">GitHub</a>
@@ -73,12 +74,12 @@
       <a href="https://medium.com/@srikarvardhan2005" target="_blank" rel="noopener">Medium</a>
       <a href="mailto:srikarvardhan2005@gmail.com">Email</a>
     </div>
-    <div class="foot-copy">© <span id="y"></span> Mangadoddi Srikar Vardhan</div>
+    <div class="foot-copy">&copy; <span id="y">2026</span> Mangadoddi Srikar Vardhan</div>
   </div>
 </footer>
-
-<script src="data.js?v=3"></script>
-<script src="render.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="vendor/gsap.min.js" defer></script>
+<script src="data.js?v=4" defer></script>
+<script src="render.js?v=4" defer></script>
+<script src="app.js?v=4" defer></script>
 </body>
 </html>

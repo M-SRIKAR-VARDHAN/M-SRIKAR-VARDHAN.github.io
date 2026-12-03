@@ -1,18 +1,19 @@
 /* =======================================================
-   Srikar Vardhan — portfolio runtime
-   Re-renders content from data.js + render.js (so live
-   data/motion work), pulls live GitHub stars, animates
-   counters, and reveals sections on scroll.
-   The static HTML is already prerendered by build.js, so
-   the page is fully readable with JS off too.
+   srikarvardhan.me — runtime
+   - re-renders data blocks from data.js + render.js
+   - live GitHub star counts
+   - mobile nav
+   - the one motion moment: headlines load wide and compress
+     (GSAP when present; a CSS transition is the fallback)
    ======================================================= */
 (function () {
   "use strict";
   var S = window.SITE || {};
   var R = window.RENDER;
   var GH = S.githubUser;
+  var root = document.documentElement;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- mount: refresh every data-render container ---------- */
   function mount() {
     if (!R) return;
     document.querySelectorAll("[data-render]").forEach(function (host) {
@@ -21,157 +22,90 @@
     });
   }
 
-  /* ---------- reveal on scroll (with stagger) ---------- */
-  function setupReveal() {
-    var els = document.querySelectorAll(".reveal");
-    if (!("IntersectionObserver" in window)) {
-      els.forEach(function (e) { e.classList.add("in"); });
-      return;
-    }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        var sibs = Array.prototype.slice.call(e.target.parentNode.children);
-        var i = sibs.indexOf(e.target);
-        e.target.style.transitionDelay = Math.min(i, 6) * 70 + "ms";
-        e.target.classList.add("in");
-        io.unobserve(e.target);
-      });
-    }, { threshold: 0.12 });
-    els.forEach(function (e) { io.observe(e); });
-  }
-
-  /* ---------- animated number counter ---------- */
-  function animateCount(node) {
-    var to = parseInt(node.getAttribute("data-to"), 10) || 0;
-    var start = null, dur = 1100;
-    function step(ts) {
-      if (start === null) start = ts;
-      var t = Math.min((ts - start) / dur, 1);
-      var eased = 1 - Math.pow(1 - t, 3); // ease-out cubic
-      node.textContent = Math.round(eased * to).toLocaleString();
-      if (t < 1) { requestAnimationFrame(step); }
-      else { node.classList.add("counted"); }
-    }
-    requestAnimationFrame(step);
-  }
-  function setupCounters() {
-    var nodes = document.querySelectorAll(".count");
-    if (!nodes.length) return;
-    if (!("IntersectionObserver" in window)) {
-      nodes.forEach(function (n) { n.textContent = n.getAttribute("data-to"); });
-      return;
-    }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        animateCount(e.target);
-        io.unobserve(e.target);
-      });
-    }, { threshold: 0.6 });
-    nodes.forEach(function (n) { io.observe(n); });
-  }
-
-  /* ---------- live GitHub data ---------- */
   function loadGitHub() {
     if (!GH) return;
     fetch("https://api.github.com/users/" + GH + "/repos?per_page=100&sort=pushed")
       .then(function (res) { if (!res.ok) throw new Error("gh " + res.status); return res.json(); })
       .then(function (repos) {
         if (!Array.isArray(repos)) return;
-        var byName = {}, totalStars = 0;
-        repos.forEach(function (r) {
-          byName[r.name.toLowerCase()] = r.stargazers_count;
-          totalStars += r.stargazers_count || 0;
+        var byName = {}, total = 0;
+        repos.forEach(function (r) { byName[r.name.toLowerCase()] = r.stargazers_count; total += r.stargazers_count || 0; });
+        document.querySelectorAll("[data-star-repo]").forEach(function (el) {
+          var n = byName[el.getAttribute("data-star-repo").toLowerCase()];
+          if (n > 0) { el.textContent = n + (n === 1 ? " star" : " stars"); el.hidden = false; }
         });
-
-        // per-card star counts (skip 0-star repos that have no baseline)
-        document.querySelectorAll("[data-star-repo]").forEach(function (span) {
-          var name = span.getAttribute("data-star-repo").toLowerCase();
-          if (!(name in byName)) return;
-          var count = byName[name];
-          if (count > 0) {
-            span.textContent = count + " ★";
-            span.hidden = false;
-            span.classList.add("live");
-          }
-        });
-
-        // add manually-tracked, non-repo stars (none currently)
-        (S.projects || []).forEach(function (p) {
-          if (!p.repo && typeof p.stars === "number") totalStars += p.stars;
-        });
-
-        // update the live "total stars" fact
-        var liveFact = document.querySelector('.count[data-live="stars"]');
-        if (liveFact && totalStars > 0) {
-          liveFact.setAttribute("data-to", totalStars);
-          var suffix = liveFact.parentNode.querySelector(".count-suffix");
-          if (suffix) suffix.textContent = ""; // exact number now, drop the "+"
-          if (liveFact.classList.contains("counted")) liveFact.textContent = totalStars.toLocaleString();
-        }
+        if (total > 0) document.querySelectorAll("[data-live-stars]").forEach(function (el) { el.textContent = total; });
       })
-      .catch(function () { /* offline / rate-limited: keep prerendered numbers */ });
+      .catch(function () { /* offline or rate-limited: keep the baseline numbers */ });
   }
 
-  /* ---------- mobile nav toggle ---------- */
   function setupNav() {
-    var nav = document.querySelector("nav");
-    var toggle = nav && nav.querySelector(".nav-toggle");
-    if (!toggle) return;
-    function close() { nav.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); }
-    toggle.addEventListener("click", function () {
+    var nav = document.querySelector(".site-nav");
+    if (!nav) return;
+    var toggle = nav.querySelector(".nav-toggle");
+    function close() { nav.classList.remove("open"); if (toggle) toggle.setAttribute("aria-expanded", "false"); }
+    if (toggle) toggle.addEventListener("click", function () {
       var open = nav.classList.toggle("open");
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
     });
-    nav.querySelectorAll(".nav-links a").forEach(function (a) {
-      a.addEventListener("click", close);
-    });
+    nav.querySelectorAll(".nav-links a").forEach(function (a) { a.addEventListener("click", close); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+    var onScroll = function () { nav.classList.toggle("scrolled", window.scrollY > 8); };
+    window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
   }
 
-  /* ---------- conference photos: one GSAP moment ----------
-     Each frame opens from a clipped inset while the photo settles
-     from a slight zoom. Photos are fully visible by default, so if
-     GSAP fails to load or motion is reduced, nothing is hidden. */
-  function setupConfMotion() {
+  /* The compress moment. html.pre-anim (set in <head>) holds every
+     [data-compress] headline at full width until this runs. */
+  function compress() {
+    var g = window.gsap;
+    var heads = document.querySelectorAll("[data-compress]");
+    if (!g || reduce) { root.classList.remove("pre-anim"); return; }
+    heads.forEach(function (h) { h.style.transition = "none"; });
+    root.classList.remove("pre-anim");
+
+    var tl = g.timeline({ defaults: { ease: "expo.out" } });
+    tl.fromTo(heads, { "--wdth": 150 }, { "--wdth": function (i, el) { return parseFloat(getComputedStyle(el).getPropertyValue("--wdth-final")) || 62; }, duration: 1.6, delay: 0.25 });
+
+    var note = document.querySelector(".hero-note");
+    if (note) tl.from(note, { autoAlpha: 0, x: -14, duration: 0.8 }, "-=0.9");
+
+    var photo = document.querySelector(".hero-photo");
+    if (photo) {
+      tl.from(photo, { clipPath: "inset(0 0 0 100%)", duration: 1.3 }, 0.95)
+        .from(photo.querySelector("img"), { scale: 1.18, duration: 1.8 }, 0.95)
+        .from(".hero-portrait", { autoAlpha: 0, y: 24, duration: 0.9 }, 1.5);
+    }
+    tl.eventCallback("onComplete", function () { heads.forEach(function (h) { h.style.transition = ""; g.set(h, { clearProps: "--wdth" }); }); });
+  }
+
+  /* Trip photos rise into place once, as they scroll in. */
+  function tripPhotos() {
     var g = window.gsap, ST = window.ScrollTrigger;
-    var figs = document.querySelectorAll(".conf-fig");
-    if (!g || !ST || !figs.length) return;
+    var frames = document.querySelectorAll(".trip-photos .photo-frame");
+    if (!g || !ST || reduce || !frames.length) return;
     g.registerPlugin(ST);
-    var mm = g.matchMedia();
-    mm.add("(prefers-reduced-motion: no-preference)", function () {
-      figs.forEach(function (fig, i) {
-        var frame = fig.querySelector(".conf-frame");
-        var img = fig.querySelector("img");
-        var cap = fig.querySelector("figcaption");
-        var tl = g.timeline({
-          scrollTrigger: { trigger: fig, start: "top 88%", once: true },
-          delay: (window.innerWidth > 760 ? i : 0) * 0.12
-        });
-        tl.from(frame, { clipPath: "inset(14% 10% 14% 10% round 4px)", duration: 1.1, ease: "expo.out" })
-          .from(img, { scale: 1.14, duration: 1.4, ease: "expo.out" }, 0)
-          .from(cap, { autoAlpha: 0, y: 8, duration: 0.6, ease: "power2.out" }, 0.35);
+    frames.forEach(function (f, i) {
+      g.from(f, {
+        clipPath: "inset(100% 0 0 0)", duration: 1.2, ease: "expo.out", delay: i * 0.12,
+        scrollTrigger: { trigger: f, start: "top 85%", once: true }
+      });
+      g.from(f.querySelector("img"), {
+        scale: 1.15, duration: 1.6, ease: "expo.out", delay: i * 0.12,
+        scrollTrigger: { trigger: f, start: "top 85%", once: true }
       });
     });
   }
 
-  /* ---------- boot ---------- */
   function boot() {
     var y = document.getElementById("y");
     if (y) y.textContent = new Date().getFullYear();
     setupNav();
     mount();
-    document.body.classList.add("loaded"); // triggers hero entrance
-    setupReveal();
-    setupCounters();
+    compress();
+    tripPhotos();
     loadGitHub();
-    setupConfMotion();
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", boot);
-  } else {
-    boot();
-  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
 })();

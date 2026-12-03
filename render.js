@@ -14,37 +14,33 @@
     return p.href || p.url || (p.repo ? "https://github.com/" + GH + "/" + p.repo : null);
   }
 
+  function noArrow(s) { return String(s || "").replace(/\s*→\s*$/, ""); }
+
   function projectCard(p, opts, GH) {
     opts = opts || {};
     var title = opts.short && p.shortTitle ? p.shortTitle : p.title;
     var desc = opts.short && p.shortDesc ? p.shortDesc : p.desc;
-    var cta = opts.short && p.ctaShort ? p.ctaShort : p.cta;
+    var cta = noArrow(opts.short && p.ctaShort ? p.ctaShort : p.cta);
     var href = repoUrl(p, GH);
 
-    var starsHtml = "";
+    var stars = "";
     if (p.starsLabel) {
-      starsHtml = '<span class="stars">' + esc(p.starsLabel) + "</span>";
+      stars = '<span class="row-stars">' + esc(p.starsLabel) + "</span>";
     } else if (typeof p.stars === "number") {
-      var attr = p.repo ? ' data-star-repo="' + esc(p.repo) + '"' : "";
-      starsHtml = '<span class="stars"' + attr + ">" + p.stars + " ★</span>";
+      stars = '<span class="row-stars"' + (p.repo ? ' data-star-repo="' + esc(p.repo) + '"' : "") + ">" + p.stars + " stars</span>";
     } else if (p.repo) {
-      starsHtml = '<span class="stars" data-star-repo="' + esc(p.repo) + '" hidden></span>';
+      stars = '<span class="row-stars" data-star-repo="' + esc(p.repo) + '" hidden></span>';
     }
+    var tags = (p.tags || []).join(", ");
+    var attrs = href ? ' href="' + esc(href) + '"' + (isExternal(href) ? ' target="_blank" rel="noopener"' : "") : "";
 
-    var tags = (p.tags || []).map(function (t) {
-      return '<span class="tag">' + esc(t) + "</span>";
-    }).join("");
-
-    var attrs = href
-      ? ' href="' + esc(href) + '"' + (isExternal(href) ? ' target="_blank" rel="noopener"' : "")
-      : "";
-
-    return '<a class="card reveal"' + attrs + ">" +
-      '<div class="card-top"><h3>' + esc(title) + "</h3>" + starsHtml + "</div>" +
-      '<div class="desc">' + esc(desc) + "</div>" +
-      (tags ? '<div class="tags">' + tags + "</div>" : "") +
-      (cta ? '<span class="go">' + esc(cta) + "</span>" : "") +
-      "</a>";
+    return '<a class="row"' + attrs + ">" +
+      '<h3 data-row-title>' + esc(title) + "</h3>" +
+      '<p class="row-desc">' + esc(desc) + "</p>" +
+      '<div class="row-meta">' + stars +
+        (tags ? '<span class="row-tags">' + esc(tags) + "</span>" : "") +
+        (cta ? '<span class="row-go">' + esc(cta) + "</span>" : "") +
+      "</div></a>";
   }
 
   function pubEntry(pub) {
@@ -52,25 +48,32 @@
       return '<a class="btn sm" href="' + esc(l.href) + '"' +
         (isExternal(l.href) ? ' target="_blank" rel="noopener"' : "") + ">" + esc(l.label) + "</a>";
     }).join("");
-    return '<div class="pub reveal">' +
+    var first = pub.group === "first";
+    return '<article class="pub">' +
       '<div class="pub-year">' + esc(pub.year) + "</div>" +
-      '<div class="pub-body">' +
-        (pub.flag ? '<span class="pub-flag">' + esc(pub.flag) + "</span>" : "") +
+      "<div>" +
+        (pub.flag ? '<p class="pub-flag' + (first ? " first" : "") + '">' + (first ? "<mark>" + esc(pub.flag) + "</mark>" : esc(pub.flag)) + "</p>" : "") +
         "<h3>" + esc(pub.title) + "</h3>" +
         '<div class="authors">' + (pub.authorsHtml || "") + "</div>" +
-        '<div class="venue' + (pub.venueReview ? " review" : "") + '">' + esc(pub.venue) + "</div>" +
+        '<div class="venue">' + esc(pub.venue) + "</div>" +
         '<p class="summary">' + esc(pub.summary) + "</p>" +
-        (links ? '<div class="pub-links btns">' + links + "</div>" : "") +
+        (links ? '<div class="actions">' + links + "</div>" : "") +
       "</div>" +
-    "</div>";
+    "</article>";
+  }
+
+  // compact list for the home page: newest papers first
+  function paperList(SITE, n) {
+    return (SITE.research || []).slice(0, n).map(function (pub) {
+      var venue = String(pub.venue || "").split(" · ")[0];
+      return '<li><a href="research.html"><span class="pl-title">' + esc(pub.title) + "</span>" +
+        '<span class="pl-venue">' + esc(venue) + "</span></a></li>";
+    }).join("");
   }
 
   function factsHtml(SITE) {
     return (SITE.facts || []).map(function (f) {
-      if (f.html) return '<div class="fact reveal">' + f.html + "</div>";
-      return '<div class="fact reveal"><b class="count" data-to="' + f.count + '"' +
-        (f.live ? ' data-live="' + f.live + '"' : "") +
-        '>0</b><span class="count-suffix">' + esc(f.suffix || "") + "</span> " + esc(f.label) + "</div>";
+      return "<li>" + (f.html || (f.count + (f.suffix || "") + " " + esc(f.label))) + "</li>";
     }).join("");
   }
 
@@ -86,6 +89,7 @@
       return (SITE.projects || []).filter(function (p) { return p.section === m[1]; })
         .map(function (p) { return projectCard(p, {}, GH); }).join("");
     }
+    if (key === "papers") return paperList(SITE, 3);
     var r = key.match(/^pubs:(\w+)$/);
     if (r) {
       return (SITE.research || []).filter(function (p) { return p.group === r[1]; })
@@ -94,7 +98,7 @@
     return "";
   }
 
-  var RENDER = { renderKey: renderKey, projectCard: projectCard, pubEntry: pubEntry, factsHtml: factsHtml };
+  var RENDER = { renderKey: renderKey, projectCard: projectCard, pubEntry: pubEntry, paperList: paperList, factsHtml: factsHtml };
   if (root) root.RENDER = RENDER;
   if (typeof module !== "undefined" && module.exports) module.exports = RENDER;
 })(typeof window !== "undefined" ? window : null);
